@@ -10,7 +10,7 @@ require (
 	github.com/in-toto/attestation v1.2.0
 	github.com/mitchellh/go-wordwrap v1.0.1
 	github.com/moby/term v0.5.2
-	github.com/sigstore/protobuf-specs v0.5.3-0.20261201014723-9f0296fcd091
+	github.com/sigstore/protobuf-specs v0.5.3-0.20261203203448-755809c7f712
 	github.com/sigstore/sigstore v1.11.4
 	github.com/sigstore/sigstore-go v1.4.1
 	github.com/spf13/cobra v1.10.2
