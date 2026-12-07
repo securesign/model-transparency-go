@@ -13,10 +13,10 @@ RUN git config --global --add safe.directory /opt/app-root/src && \
     go mod download && \
     make cross-platform-binaries
 
-FROM --platform=linux/amd64   quay.io/securesign/model-transparency-go@sha256:128c46767556694cd8e13fb7f855a26caec64439cfe1684f73a85a48bad4a595 AS build-amd64
-FROM --platform=linux/arm64   quay.io/securesign/model-transparency-go@sha256:da826875042309c0510aebfd4e64e70069c2600e226172623e6726d5de846434 AS build-arm64
-FROM --platform=linux/ppc64le quay.io/securesign/model-transparency-go@sha256:6c8f7b09b649a89a656777e57d5a7ffde23915dffa26c54764a4cbd1b0c2dbcd AS build-ppc64le
-FROM --platform=linux/s390x   quay.io/securesign/model-transparency-go@sha256:dc51182be21257e098de5dacbd158d22b05af0d90dc8f20548e953b30a7e5a74 AS build-s390x
+FROM --platform=linux/amd64   quay.io/securesign/model-transparency-go@sha256:65430ba21aab8a559dd2df4bb4d17e97221b77ab26db13133b8842c73531cdc4 AS build-amd64
+FROM --platform=linux/arm64   quay.io/securesign/model-transparency-go@sha256:de00f8759cd7b3c5e5b83fa48aef5439b4e0586294463e2d008c2c9b985e1b4f AS build-arm64
+FROM --platform=linux/ppc64le quay.io/securesign/model-transparency-go@sha256:c27962bfe1d26abc000189af905bdae1902b32c951243696fe6b541298e0ff86 AS build-ppc64le
+FROM --platform=linux/s390x   quay.io/securesign/model-transparency-go@sha256:919efb985a801d12e176fcfb9417b12982bde36660444f0b4a7b8b45a911444f AS build-s390x
 
 FROM registry.redhat.io/ubi9/go-toolset:9.9-1796287627@sha256:831fdebca4c476fd1346372cb956d3080f9b6f438100c49f88088791dd3f5b92 AS packager
 USER root
