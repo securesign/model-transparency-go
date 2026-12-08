@@ -4,7 +4,8 @@ ARG BUILD_TAGS=""
 
 ENV APP_ROOT=/opt/app-root \
     GOPATH=/opt/app-root \
-    GOFLAGS="-buildvcs=false"
+    GOFLAGS="-buildvcs=false" \
+    GOFIPS140=v1.0.0
 
 USER root
 
@@ -28,12 +29,13 @@ RUN set -euo pipefail; \
              -w -s"; \
     git update-index --assume-unchanged Containerfile.model-transparency-go.rh; \
     git update-index --assume-unchanged Containerfile.cli-stack.rh; \
-    CGO_ENABLED=1 go build -tags="${BUILD_TAGS}" -trimpath -ldflags "${LDFLAGS}" \
+    go mod edit -godebug=fips140=auto; \
+    CGO_ENABLED=0 go build -tags="${BUILD_TAGS},no_openssl" -trimpath -ldflags "${LDFLAGS}" \
         -o model_transparency_cli ./cmd/model-signing; \
     cp model_transparency_cli model_transparency_cli_linux; \
-    CGO_ENABLED=1 go build -tags="${BUILD_TAGS},pkcs11" -trimpath -ldflags "${LDFLAGS}" \
+    CGO_ENABLED=1 go build -tags="${BUILD_TAGS},pkcs11,no_openssl,netgo" -trimpath -ldflags "${LDFLAGS}" \
         -o model_transparency_cli_pkcs11_linux ./cmd/model-signing; \
-    CGO_ENABLED=1 go build -tags="${BUILD_TAGS},otel" -trimpath -ldflags "${LDFLAGS}" \
+    CGO_ENABLED=0 go build -tags="${BUILD_TAGS},otel,no_openssl" -trimpath -ldflags "${LDFLAGS}" \
         -o model_transparency_cli_otel_linux ./cmd/model-signing; \
     git update-index --no-assume-unchanged Containerfile.model-transparency-go.rh; \
     git update-index --no-assume-unchanged Containerfile.cli-stack.rh
